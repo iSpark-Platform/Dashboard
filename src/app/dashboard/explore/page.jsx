@@ -120,14 +120,14 @@ export default function ExplorePage() {
      {
     id: 1,
     title: 'Messages / Chat',
-    description: 'Send messages to students and provide academic updates',
+    description: 'Send messages to students and provide updates',
     icon: FiMessageCircle,
     color: '#1640ff'
   },
   {
     id: 2,
     title: 'Timetable',
-    description: 'View and manage your class schedule, including periods and subjects',
+    description: 'View and manage your class schedule, including subjects',
     icon: FiClock,
     color: '#1640ff'
   },
@@ -465,36 +465,59 @@ export default function ExplorePage() {
           </section>
 
           {/* Teaching Tools Section */}
-          <section className="tools-section">
-            <div className="section-header">
-              <h2 className="section-title">
-                <FiTarget className="section-icon" />
-                Teaching Tools
-              </h2>
-              <Link href="/dashboard/tools">
-                <button className="see-all-btn">See all →</button>
-              </Link>
-            </div>
+<section className="tools-section">
+  <div className="section-header">
+    <h2 className="section-title">
+      <FiTarget className="section-icon" />
+      Instructor Tools
+    </h2>
+    <Link href="/dashboard/tools">
+      <button className="see-all-btn">See all →</button>
+    </Link>
+  </div>
 
-            <div className="tools-grid">
-              {teachingTools.map((tool) => (
-                <div 
-                  key={tool.id} 
-                  className="tool-card"
-                  onClick={() => handleToolClick(tool.id)}
-                >
-                  <div className="tool-icon" style={{ backgroundColor: `${tool.color}20`, color: tool.color }}>
-                    <tool.icon size={24} />
-                  </div>
-                  <h3 className="tool-title">{tool.title}</h3>
-                  <p className="tool-description">{tool.description}</p>
-                  <button className="tool-action-btn" style={{ backgroundColor: tool.color }}>
-                    Use Tool
-                  </button>
-                </div>
-              ))}
-            </div>
-          </section>
+  <div className="tools-grid">
+    {teachingTools.map((tool) => {
+      // Define custom button labels per tool
+      let buttonLabel = '';
+      switch(tool.title) {
+        case 'Messages / Chat':
+          buttonLabel = 'Chat Now';
+          break;
+        case 'Timetable':
+          buttonLabel = 'View Timetable';
+          break;
+        case 'Upload Study Material':
+          buttonLabel = 'Upload Material';
+          break;
+        case 'Create Quiz':
+          buttonLabel = 'Create Quiz';
+          break;
+        default:
+          buttonLabel = 'Use Tool';
+      }
+
+      return (
+        <div 
+          key={tool.id} 
+          className="tool-card"
+          onClick={() => handleToolClick(tool.id)}
+        >
+          <div className="tool-icon" style={{ backgroundColor: `${tool.color}20`, color: tool.color }}>
+            <tool.icon size={24} />
+          </div>
+          <h3 className="tool-title">{tool.title}</h3>
+          <p className="tool-description">{tool.description}</p>
+          <button className="tool-action-btn" style={{ backgroundColor: tool.color }}>
+            {buttonLabel}
+          </button>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+
 
           {/* Category Filter 
           <section className="categories-section">

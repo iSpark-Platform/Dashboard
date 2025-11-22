@@ -269,7 +269,7 @@ const TeacherDashboard = () => {
     minWidth: "70px",
     height: "70px",
     backgroundColor: "#1640ff",
-    color: "#fff",
+    color: "#ffffffff",
     borderRadius: "8px",
     display: "flex",
     flexDirection: "column",
