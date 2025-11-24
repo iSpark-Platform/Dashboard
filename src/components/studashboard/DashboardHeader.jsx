@@ -15,7 +15,7 @@ import {
 } from 'react-icons/fi';
 import { useRouter } from 'next/navigation';
 
-const StudentDashboardHeader = ({ isSidebarOpen, toggleSidebar }) => {
+const DashboardHeader = ({ isSidebarOpen, toggleSidebar }) => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -161,8 +161,8 @@ const StudentDashboardHeader = ({ isSidebarOpen, toggleSidebar }) => {
                           <FiUser size={24} />
                         </div>
                         <div className="user-info">
-                          <h4>Joginder Singh</h4>
-                          <p>joginder@email.com</p>
+                          <h4>Anbarasi S</h4>
+                          <p>anbarasis@isparkleaning.com</p>
                         </div>
                       </div>
                       <div className="user-dropdown-body">
@@ -177,13 +177,7 @@ const StudentDashboardHeader = ({ isSidebarOpen, toggleSidebar }) => {
                           <FiHome size={18} />
                           <span>Dashboard</span>
                         </button>
-                        <button className="menu-item" onClick={() => {
-                          router.push('/dashboard/courses');
-                          setShowUserMenu(false);
-                        }}>
-                          <FiBook size={18} />
-                          <span>My Classes</span>
-                        </button>
+                      
                         <button className="menu-item" onClick={handleSettings}>
                           <FiSettings size={18} />
                           <span>Settings</span>
@@ -432,15 +426,7 @@ const StudentDashboardHeader = ({ isSidebarOpen, toggleSidebar }) => {
           }
         }
 
-        .menu-overlay {
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: #1640ff;
-          z-index: 999;
-        }
+   
 
         .user-dropdown {
           position: absolute;
@@ -584,4 +570,4 @@ const StudentDashboardHeader = ({ isSidebarOpen, toggleSidebar }) => {
   );
 };
 
-export default StudentDashboardHeader;
+export default DashboardHeader;

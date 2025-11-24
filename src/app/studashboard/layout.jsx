@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
-import DashboardSidebar from "@/components/student-dashboard/StudentDashboardSidebar";
-import DashboardHeader from "@/components/student-dashboard/StudentDashboardHeader";
+import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
+import DashboardHeader from "@/components/dashboard/DashboardHeader";
 
 export default function DashboardLayout({ children }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
